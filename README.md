@@ -7,15 +7,12 @@
     <a href="https://swift.org/package-manager">
         <img src="https://img.shields.io/badge/spm-compatible-brightgreen.svg?style=flat" alt="Swift Package Manager" />
     </a>
-    <a href="https://x.com/johnsundell">
-        <img src="https://img.shields.io/badge/twitter-@johnsundell-blue.svg?style=flat" alt="Twitter: @johnsundell" />
-    </a>
     <a href="https://x.com/alan_deguzman">
         <img src="https://img.shields.io/badge/twitter-@alan_deguzman-blue.svg?style=flat" alt="Twitter: @alan_deguzman" />
     </a>
 </p>
 
-Welcome to **Files**, a compact library that provides a nicer way to handle *files* and *folders* in Swift. It’s primarily aimed at Swift scripting and tooling, but can also be embedded in applications that need to access the file system. It's essentially a thin wrapper around the `FileManager` APIs that `Foundation` provides.
+Welcome to **Files**, a library that provides a nicer way to handle *files* and *folders* in Swift. It's essentially a thin wrapper around the `FileManager` APIs that `Foundation` provides.
 
 ## Forked
 
@@ -50,8 +47,8 @@ try Folder(path: "MyFolder").files.enumerated().forEach { (index, file) in
 Recursively iterate over all folders in a tree:
 
 ```swift
-Folder.home.subfolders.recursive.forEach { folder in
-    print("Name : \(folder.name), parent: \(folder.parent)")
+try Folder.home.subfolders.recursive.forEach { folder in
+    print("Name: \(folder.name), parent: \(String(describing: folder.parent))")
 }
 ```
 
@@ -76,19 +73,17 @@ try originFolder.files.move(to: targetFolder)
 Easy access to system folders:
 
 ```swift
-Folder.current
-Folder.root
-Folder.library
-Folder.temporary
-Folder.home
-Folder.documents
+try Folder.current
+try Folder.root
+try Folder.library
+try Folder.temporary
+try Folder.home
+try Folder.documents
 ```
 
-`Folder.library` and `Folder.documents` are optional because those locations might not be available on every platform or system configuration.
+System-folder getters throw `LocationError` when the requested location cannot be resolved or accessed.
 
 ## Installation
-
-Files can be easily used in either a Swift script, a command line tool, or in an app for iOS, macOS, tvOS or Linux.
 
 Files requires Swift 6.2 or later and supports iOS, macOS, tvOS, and Linux.
 
@@ -100,7 +95,7 @@ To install Files for use in a Swift Package Manager-powered tool, script or serv
 dependencies: [
     .package(
         url: "https://github.com/alandeguz/Files.git",
-        from: "4.4.0"
+        from: "5.0.0"
     )
 ],
 targets: [
@@ -112,13 +107,3 @@ targets: [
     )
 ]
 ```
-
-### As a file
-
-Since all of Files is implemented within a single file, you can easily use it in any project by simply dragging the file `Files.swift` into your Xcode project.
-
-## Backstory
-
-So, why was this made? As I've migrated most of my build tools and other scripts from languages like Bash, Ruby and Python to Swift, I've found myself lacking an easy way to deal with the file system. Sure, `FileManager` has a quite nice API, but it can be quite cumbersome to use because of its string-based nature, which makes simple scripts that move or rename files quickly become quite complex.
-
-So, I made **Files**, to enable me to quickly handle files and folders, in an expressive way. And, since I love open source, I thought - why not package it up and share it with the community? :)

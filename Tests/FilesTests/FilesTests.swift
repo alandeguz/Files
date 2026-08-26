@@ -1,26 +1,10 @@
-/**
- *  Files
- *
- *  Copyright (c) 2017-2019 John Sundell. Licensed under the MIT license, as follows:
- *
- *  Permission is hereby granted, free of charge, to any person obtaining a copy
- *  of this software and associated documentation files (the "Software"), to deal
- *  in the Software without restriction, including without limitation the rights
- *  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
- *  copies of the Software, and to permit persons to whom the Software is
- *  furnished to do so, subject to the following conditions:
- *
- *  The above copyright notice and this permission notice shall be included in all
- *  copies or substantial portions of the Software.
- *
- *  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- *  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- *  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- *  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- *  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- *  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
- *  SOFTWARE.
- */
+//
+//  FileTests.swift
+//  Files
+//
+//  Copyright (c) 2026 Alan DeGuzman
+//  Copyright (c) 2017-2019 John Sundell
+//
 
 import Foundation
 import Testing
@@ -738,8 +722,8 @@ final class FilesTests {
     }
 
     @Test
-    func accessingHomeFolder() {
-        #expect(!Folder.home.path.isEmpty)
+    func accessingHomeFolder() throws {
+        #expect(try !Folder.home.path.isEmpty)
     }
 
     @Test
@@ -747,7 +731,7 @@ final class FilesTests {
         performTest {
             let folder = try Folder(path: "")
             #expect(FileManager.default.currentDirectoryPath + "/" == folder.path)
-            #expect(Folder.current == folder)
+            #expect(try Folder.current == folder)
         }
     }
     
@@ -756,6 +740,24 @@ final class FilesTests {
         performTest {
             let file = try folder.createFile(named: "AVeryLongFileName.png")
             #expect(file.nameExcludingExtension == "AVeryLongFileName")
+        }
+    }
+
+    @Test
+    func nameExcludingExtensionWithMultipleDots() {
+        performTest {
+            let file = try folder.createFile(named: "archive.tar.gz")
+            #expect(file.nameExcludingExtension == "archive.tar")
+            #expect(file.extension == "gz")
+        }
+    }
+
+    @Test
+    func hiddenFileWithoutExtension() {
+        performTest {
+            let file = try folder.createFile(named: ".gitignore")
+            #expect(file.nameExcludingExtension == ".gitignore")
+            #expect(file.extension == nil)
         }
     }
 
@@ -934,8 +936,8 @@ final class FilesTests {
 #if os(macOS)
 extension FilesTests {
     @Test
-    func accessingDocumentsFolder() {
-        #expect(Folder.documents != nil, "Documents folder should be available.")
+    func accessingDocumentsFolder() throws {
+        #expect(try !Folder.documents.path.isEmpty, "Documents folder should be available.")
     }
 }
 #endif
@@ -943,8 +945,8 @@ extension FilesTests {
 #if os(iOS) || os(tvOS) || os(macOS)
 extension FilesTests {
     @Test
-    func accessingLibraryFolder() {
-        #expect(Folder.library != nil, "Library folder should be available.")
+    func accessingLibraryFolder() throws {
+        #expect(try !Folder.library.path.isEmpty, "Library folder should be available.")
     }
 
     @Test

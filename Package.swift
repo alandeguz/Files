@@ -1,10 +1,12 @@
 // swift-tools-version:6.2
 
-/**
- *  Files
- *  Copyright (c) John Sundell 2017
- *  Licensed under the MIT license. See LICENSE file.
- */
+//
+//  Package.swift
+//  Files
+//
+//  Copyright (c) 2026 Alan DeGuzman
+//  Copyright (c) 2017-2019 John Sundell
+//
 
 import PackageDescription
 
@@ -15,8 +17,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Files",
-            path: "Sources"
+            name: "Files"
         ),
         .testTarget(
             name: "FilesTests",
